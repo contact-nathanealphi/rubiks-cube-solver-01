@@ -469,12 +469,12 @@ function solveCube(facelets) {
   const orig = fromFacelets(facelets);
   if (!orig) return [];
   let best = null, bestLen = Infinity;
-  const perAxisBudget = 2000000;
+  const perAxisBudget = 8000000;
   for (const axis of AXES) {
     const relabelled = relabelFacelets(facelets, axis.perm);
     const cube = fromFacelets(relabelled);
     if (!cube) continue;
-    const sol = twoPhase(cube, perAxisBudget, 200);
+    const sol = twoPhase(cube, perAxisBudget, 600);
     if (sol) {
       const back = unmapMoves(sol, axis.perm);
       if (verify(orig, back) && back.length < bestLen) { best = back; bestLen = back.length; }
@@ -484,7 +484,7 @@ function solveCube(facelets) {
     for (let p = 0; p < 18; p++) {
       if (bestLen <= 16) break;
       const moved = applyMove(cube, p);
-      const sol2 = twoPhase(moved, 150000, 40);
+      const sol2 = twoPhase(moved, 400000, 100);
       if (sol2 && sol2.length + 1 < bestLen) {
         const back = unmapMoves([p].concat(sol2), axis.perm);
         if (verify(orig, back) && back.length < bestLen) { best = back; bestLen = back.length; }
@@ -498,7 +498,7 @@ function solveCube(facelets) {
     const inv = { cp: new Array(8), co: new Array(8), ep: new Array(12), eo: new Array(12) };
     for (let i = 0; i < 8; i++) { inv.cp[orig.cp[i]] = i; inv.co[orig.cp[i]] = (3 - orig.co[i]) % 3; }
     for (let i = 0; i < 12; i++) { inv.ep[orig.ep[i]] = i; inv.eo[orig.ep[i]] = orig.eo[i]; }
-    const solInv = twoPhase(inv, 2000000, 200);
+    const solInv = twoPhase(inv, 8000000, 600);
     if (solInv) {
       const back = solInv.reverse().map((m) => ((m / 3) | 0) * 3 + (m % 3 === 1 ? 1 : m % 3 === 0 ? 2 : 0));
       if (verify(orig, back) && back.length < bestLen) { best = back; bestLen = back.length; }
@@ -506,7 +506,7 @@ function solveCube(facelets) {
   }
   if (best && bestLen > 16) {
     // Try to prove a shorter solution with the optimal search, within budget.
-    const opt = optimalPolish(orig, bestLen, 1500000);
+    const opt = optimalPolish(orig, bestLen, 400000);
     if (opt && verify(orig, opt) && opt.length < bestLen) { best = opt; bestLen = opt.length; }
   }
   if (!best) return [];
