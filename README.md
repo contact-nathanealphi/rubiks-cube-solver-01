@@ -1,3 +1,7 @@
+[![make.fun](https://make.fun/badge/rubiks-cube-solver-01-run-20261129.svg)](https://make.fun/bounty/rubiks-cube-solver-01-run-20261129)
+[![rank](https://make.fun/badge/rubiks-cube-solver-01-run-20261129/contact-nathanealphi/rubiks-cube-solver-01/rank.svg)](https://make.fun/bounty/rubiks-cube-solver-01-run-20261129)
+[![reward](https://make.fun/badge/rubiks-cube-solver-01-run-20261129/contact-nathanealphi/rubiks-cube-solver-01/reward.svg)](https://make.fun/bounty/rubiks-cube-solver-01-run-20261129)
+
 # Rubik's Cube Solver — make.fun bounty rubiks-cube-solver-01-run-20261129
 
 A from-scratch Kociemba two-phase solver in a single `main.ts` (Node 22, no
